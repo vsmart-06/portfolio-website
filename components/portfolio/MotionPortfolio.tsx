@@ -5,7 +5,6 @@ import { motion, useScroll, useSpring, type Variants } from "framer-motion"
 import { ArrowUpRight } from "lucide-react"
 import {
   achievements,
-  organizations,
   profile,
   projects,
   sections,
@@ -13,6 +12,7 @@ import {
 } from "@/src/data/portfolio"
 import { ModeToggle, type ViewMode } from "./ModeToggle"
 import { FooterQuote } from "./FooterQuote"
+import { OrganizationTabs } from "./OrganizationTabs"
 import { PhotoFrame } from "./PhotoFrame"
 import { TechMarquee } from "./TechMarquee"
 import { CopyEmailButton, SectionCounter, SocialLinkList, CurrentPositions, TagList } from "./shared"
@@ -270,37 +270,7 @@ export function MotionPortfolio({
               title="Teams & organizations"
               kicker="Where I've led, researched, and built alongside other people."
             />
-            <InView>
-              <ol className="pb-16 md:pb-24">
-                {organizations.map((org, i) => (
-                  <motion.li
-                    key={org.id}
-                    variants={reveal}
-                    className="grid gap-4 border-b border-border py-8 md:grid-cols-12 md:gap-6"
-                  >
-                    <span className="font-mono text-sm text-primary md:col-span-1">{`${String(i + 1).padStart(3, "0")}.`}</span>
-                    <div className="flex flex-col gap-1 md:col-span-5">
-                      <h3 className="text-2xl font-semibold tracking-tight md:text-3xl">{org.name}</h3>
-                      <p className="text-muted-foreground">{org.role}</p>
-                    </div>
-                    <ul className="flex flex-col gap-2 md:col-span-4">
-                      {org.highlights?.map((h) => (
-                        <li key={h} className="flex gap-3 text-sm leading-relaxed text-muted-foreground">
-                          <span aria-hidden="true" className="font-mono text-primary">
-                            {"→"}
-                          </span>
-                          {h}
-                        </li>
-                      ))}
-                    </ul>
-                    <p className="flex flex-col gap-1 font-mono text-xs text-muted-foreground md:col-span-2 md:text-right">
-                      <span className="text-foreground">{org.date}</span>
-                      {org.type ? <span>{org.type}</span> : null}
-                    </p>
-                  </motion.li>
-                ))}
-              </ol>
-            </InView>
+            <OrganizationTabs />
           </div>
         </section>
 

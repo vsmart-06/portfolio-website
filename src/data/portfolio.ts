@@ -499,6 +499,14 @@ export const organizations: Organization[] = [
   }
 ]
 
+export const organizationCategories: { label: string; ids: string[] }[] = [
+  { label: "Internships", ids: ["cisco", "bricks", "labra"] },
+  { label: "Research", ids: ["xlab", "parasol", "life-home", "robotouch"] },
+  { label: "Teaching", ids: ["ca341", "ca233", "ca411", "ca128"] },
+  { label: "Engineering", ids: ["illini-dads", "acm", "ehr", "stemist"] },
+  { label: "High school", ids: ["math-club", "ignite", "gwhmun", "awesomemath", "excel-core"] },
+]
+
 export const projects: Project[] = [
   {
     "id": "distributed-systems",
