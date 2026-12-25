@@ -25,6 +25,7 @@ export function ProjectDialog({
 }) {
   const links = project
     ? [
+        project.paperUrl && { label: "Paper / write-up", url: project.paperUrl },
         project.githubUrl && { label: "GitHub repo", url: project.githubUrl },
         project.liveUrl && { label: "Live demo", url: project.liveUrl },
         project.mediumUrl && { label: "Medium write-up", url: project.mediumUrl },

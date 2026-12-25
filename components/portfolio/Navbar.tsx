@@ -32,12 +32,12 @@ export function Navbar({ mode, onModeChange }: { mode: ViewMode; onModeChange: (
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-3 md:flex-row md:items-center md:justify-between md:gap-6 md:px-6">
+      <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3 md:flex-row md:items-center md:justify-between md:gap-6 md:px-6">
         <div className="flex items-center justify-between gap-4">
           <a href="#home" className="font-mono text-sm font-medium tracking-tight text-foreground">
-            {profile.name.split(" ")[0].toLowerCase()}
+            {profile.name.split(" ").join("").toLowerCase()}
             <span className="text-primary">.</span>
-            {"dev"}
+            {"me"}
           </a>
           <ModeToggle mode={mode} onChange={onModeChange} className="md:hidden" />
         </div>

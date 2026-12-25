@@ -9,16 +9,12 @@ const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono'
 const pinyonScript = Pinyon_Script({ subsets: ['latin'], weight: '400', variable: '--font-pinyon' })
 
 export const metadata: Metadata = {
-  title: `${profile.name} — ${profile.role}`,
+  title: `${profile.name}'s Website`,
   description: profile.summary,
   generator: 'v0.app',
   icons: {
-    icon: [
-      { url: '/icon-light-32x32.png', media: '(prefers-color-scheme: light)' },
-      { url: '/icon-dark-32x32.png', media: '(prefers-color-scheme: dark)' },
-      { url: '/icon.svg', type: 'image/svg+xml' },
-    ],
-    apple: '/apple-icon.png',
+    icon: { url: '/favicon.png' },
+    apple: '/favicon.png',
   },
 }
 

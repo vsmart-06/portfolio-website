@@ -15,7 +15,7 @@ import { ModeToggle, type ViewMode } from "./ModeToggle"
 import { FooterQuote } from "./FooterQuote"
 import { PhotoFrame } from "./PhotoFrame"
 import { TechMarquee } from "./TechMarquee"
-import { CopyEmailButton, SectionCounter, SocialLinkList, StatusBadge, TagList } from "./shared"
+import { CopyEmailButton, SectionCounter, SocialLinkList, CurrentPositions, TagList } from "./shared"
 
 const ease = [0.22, 1, 0.36, 1] as const
 
@@ -50,8 +50,10 @@ function StoryHeader({ mode, onModeChange }: { mode: ViewMode; onModeChange: (m:
     <header className="fixed inset-x-0 top-0 z-40">
       <motion.div aria-hidden="true" className="h-0.5 origin-left bg-primary" style={{ scaleX }} />
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 md:px-8">
-        <a href="#home" className="font-mono text-xs uppercase tracking-widest text-muted-foreground hover:text-foreground">
-          {profile.name}
+        <a href="#home" className="rounded-full border border-border bg-card/90 px-4 py-2 font-mono text-xs font-medium tracking-tight text-foreground backdrop-blur transition-colors hover:border-primary">
+          {profile.name.split(" ").join("").toLowerCase()}
+          <span className="text-primary">.</span>
+          {"me"}
         </a>
         <ModeToggle mode={mode} onChange={onModeChange} />
       </div>
@@ -95,7 +97,7 @@ function Hero() {
         </div>
 
         <motion.div
-          className="grid gap-8 border-t border-border pt-8 md:grid-cols-12"
+          className="grid grid-cols-1 gap-8 border-t border-border pt-8 md:grid-cols-12"
           variants={stagger}
           initial="hidden"
           animate="show"
@@ -223,7 +225,7 @@ function ProjectIndex({ items, onSelect }: { items: Project[]; onSelect: (p: Pro
                 type="button"
                 aria-haspopup="dialog"
                 onClick={() => onSelect(project)}
-                className="group grid w-full gap-3 border-b border-border py-6 text-left transition-colors hover:bg-card focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring md:grid-cols-12 md:items-baseline md:gap-6 md:px-2"
+                className="group grid w-full gap-3 border-b border-border py-6 text-left transition-colors hover:bg-card focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring md:grid-cols-12 md:items-center md:gap-6 md:px-2"
               >
                 <span className="font-mono text-xs text-muted-foreground md:col-span-1">{project.date}</span>
                 <span className="text-3xl font-semibold tracking-tight transition-colors group-hover:text-primary md:col-span-4 md:text-4xl">
@@ -261,25 +263,11 @@ export function MotionPortfolio({
       <main>
         <Hero />
 
-        <section id="projects" aria-labelledby="projects-title">
-          <div className="mx-auto max-w-7xl border-x border-border px-4 md:px-8">
-            <SectionIntro
-              id="projects"
-              title="Selected work"
-              kicker="Systems, tools, and products — each one a chapter. Open any case file for the architecture and the numbers."
-            />
-            {featured.map((project, i) => (
-              <FeaturedChapter key={project.id} project={project} index={i} total={featured.length} onSelect={onSelectProject} />
-            ))}
-            <ProjectIndex items={rest} onSelect={onSelectProject} />
-          </div>
-        </section>
-
-        <section id="organizations" aria-labelledby="organizations-title" className="border-t border-border">
+        <section id="organizations" aria-labelledby="organizations-title">
           <div className="mx-auto max-w-7xl border-x border-border px-4 md:px-8">
             <SectionIntro
               id="organizations"
-              title="Teams & orgs"
+              title="Teams & organizations"
               kicker="Where I've led, researched, and built alongside other people."
             />
             <InView>
@@ -316,9 +304,23 @@ export function MotionPortfolio({
           </div>
         </section>
 
+        <section id="projects" aria-labelledby="projects-title" className="border-t border-border">
+          <div className="mx-auto max-w-7xl border-x border-border px-4 md:px-8">
+            <SectionIntro
+              id="projects"
+              title="Selected work"
+              kicker="Research, systems and one very popular Discord bot."
+            />
+            {featured.map((project, i) => (
+              <FeaturedChapter key={project.id} project={project} index={i} total={featured.length} onSelect={onSelectProject} />
+            ))}
+            <ProjectIndex items={rest} onSelect={onSelectProject} />
+          </div>
+        </section>
+
         <section id="achievements" aria-labelledby="achievements-title" className="border-t border-border">
           <div className="mx-auto max-w-7xl border-x border-border px-4 md:px-8">
-            <SectionIntro id="achievements" title="Honor roll" kicker="Hackathons, competitions, awards, and academic honors." />
+            <SectionIntro id="achievements" title="Honor roll" kicker="Competitions, awards, and academic honors." />
             <InView className="pb-16 md:pb-24">
               <ul className="grid gap-px border border-border bg-border sm:grid-cols-2">
                 {achievements.map((a) => (

@@ -20,7 +20,7 @@
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
-export type SocialPlatform = "github" | "linkedin" | "medium"
+export type SocialPlatform = "github" | "linkedin" | "medium" | "local"
 
 export interface SocialLink {
   platform: SocialPlatform
@@ -65,7 +65,7 @@ export interface Project {
   title: string
   /** One-line summary shown in lists. */
   summary: string
-  /** Display date, e.g. "2025" or "Jan – Apr 2025". */
+  /** Display date, e.g. "2025" or "Jan - Apr 2025". */
   date: string
   /** Tech stack tags rendered in monospace. */
   tags: string[]
@@ -86,6 +86,7 @@ export interface Project {
   githubUrl?: string
   liveUrl?: string
   mediumUrl?: string
+  paperUrl?: string
 }
 
 export interface Organization {
@@ -119,47 +120,54 @@ export interface Achievement {
 // ─── Profile ─────────────────────────────────────────────────────────────────
 
 export const profile: Profile = {
-  name: "Srivishnu Vusirikala",
-  role: "Software Engineer",
-  masthead: "Computer Science Student · University Name",
-  summary:
-    "I build reliable systems and thoughtful interfaces — from distributed backends to the pixels people actually touch.",
-  bio: "Currently studying computer science and shipping projects at the intersection of infrastructure, machine learning, and developer tooling. I care about clear abstractions, fast feedback loops, and writing that explains the why.",
-  location: "United States",
-  email: "hello@srivishnu.dev",
-  currentPositions: [
-    { title: "Technical Lead", org: "ACM Student Chapter" },
-    { title: "Undergraduate Researcher", org: "Distributed Systems Lab" },
-    { title: "Co-organizer", org: "Campus Hackathon" },
-  ],
+  "name": "Srivishnu Vusirikala",
+  "role": "Software Engineer",
+  "masthead": "Computer Science · University of Illinois Urbana-Champaign",
+  "summary": "I like hard problems in systems, mathematics, and computer science, from distributed systems to apps that thousands of people use.",
+  "bio": "I'm an undergraduate studying computer science, with a dual degree in mathematics, at the University of Illinois Urbana-Champaign. Outside of code I love playing chess, cricket, basketball and volleyball.",
+  "location": "Champaign, Illinois",
+  "email": "srivishnuvusirikala@gmail.com",
+  "photo": "/profile.jpg",
+  "currentPositions": [
+    {
+      "title": "Course Assistant: CS 341 (Systems Programming), CS 233 (Computer Architecture)",
+      "org": "University of Illinois Urbana-Champaign"
+    },
+    {
+      "title": "Research Assistant at xLab",
+      "org": "University of Illinois Urbana-Champaign"
+    }
+  ]
 }
 
 // ─── Social links ────────────────────────────────────────────────────────────
 
 export const socialLinks: SocialLink[] = [
   {
-    platform: "github",
-    label: "GitHub",
-    url: "https://github.com/your-username",
-    handle: "@your-username",
+    "platform": "github",
+    "label": "GitHub",
+    "url": "https://github.com/vsmart-06",
+    "handle": "@vsmart-06"
   },
   {
-    platform: "linkedin",
-    label: "LinkedIn",
-    url: "https://www.linkedin.com/in/your-username",
-    handle: "in/your-username",
+    "platform": "linkedin",
+    "label": "LinkedIn",
+    "url": "https://linkedin.com/in/srivishnu-vusirikala",
+    "handle": "in/srivishnu-vusirikala"
   },
   {
-    platform: "medium",
-    label: "Medium",
-    url: "https://medium.com/@your-username",
-    handle: "@your-username",
+    "platform": "medium",
+    "label": "Medium",
+    "url": "https://medium.com/@srivishnuvusirikala",
+    "handle": "@srivishnuvusirikala"
   },
+  {
+    "platform": "local",
+    "label": "CV",
+    "url": "/resume.pdf",
+    "handle": "cv"
+  }
 ]
-
-// ─── Tech stack ──────────────────────────────────────────────────────────────
-// Shown as the rotating strip on the first screen. `icon` is a Simple Icons
-// slug — find one at https://simpleicons.org (e.g. "nextdotjs", "nodedotjs").
 
 export interface TechItem {
   name: string
@@ -170,194 +178,523 @@ export interface TechItem {
 export const footerQuote = "What's life without a few laughs?"
 
 export const techStack: TechItem[] = [
-  { name: "TypeScript", icon: "typescript" },
-  { name: "Python", icon: "python" },
-  { name: "Go", icon: "go" },
-  { name: "Rust", icon: "rust" },
-  { name: "C++", icon: "cplusplus" },
-  { name: "React", icon: "react" },
-  { name: "Next.js", icon: "nextdotjs" },
-  { name: "Node.js", icon: "nodedotjs" },
-  { name: "PostgreSQL", icon: "postgresql" },
-  { name: "Redis", icon: "redis" },
-  { name: "Docker", icon: "docker" },
-  { name: "Kubernetes", icon: "kubernetes" },
-  { name: "PyTorch", icon: "pytorch" },
-  { name: "Tailwind CSS", icon: "tailwindcss" },
-  { name: "GraphQL", icon: "graphql" },
-]
-
-// ─── Projects ────────────────────────────────────────────────────────────────
-// To add a project: copy an object below, change the `id`, and edit the fields.
-
-export const projects: Project[] = [
   {
-    id: "edge-cache",
-    title: "Edgecache",
-    summary: "A distributed key-value cache with consistent hashing and live rebalancing.",
-    date: "2026",
-    tags: ["Go", "gRPC", "Raft", "Docker"],
-    featured: true,
-    role: "Solo project",
-    description:
-      "Edgecache is a horizontally scalable in-memory cache designed to keep p99 latency flat while nodes join and leave the cluster.",
-    problem:
-      "Naive modulo sharding reshuffles nearly every key when the cluster changes size, causing a stampede of cache misses against the origin database.",
-    architectureNotes:
-      "Keys are placed on a consistent-hash ring with virtual nodes. Cluster membership is coordinated through a Raft log, and rebalancing streams only the affected key ranges between peers over gRPC.",
-    highlights: [
-      "Implemented consistent hashing with 256 virtual nodes per peer",
-      "Zero-downtime rebalancing via streamed key-range handoff",
-      "Chaos test harness that randomly kills nodes under load",
-    ],
-    metrics: "p99 < 2ms at 50k ops/s",
-    githubUrl: "https://github.com/your-username/edgecache",
-    mediumUrl: "https://medium.com/@your-username/edgecache",
+    "name": "Python",
+    "icon": "python"
   },
   {
-    id: "lecture-lens",
-    title: "Lecture Lens",
-    summary: "Turns hour-long lecture recordings into searchable, timestamped study notes.",
-    date: "2025",
-    tags: ["Python", "Whisper", "Next.js", "Postgres"],
-    featured: true,
-    role: "Team of 3 — ML & backend",
-    description:
-      "Lecture Lens transcribes lecture audio, segments it by topic, and generates linked notes so students can jump straight to the moment a concept was explained.",
-    problem:
-      "Students rewatch entire recordings to find a single explanation. Existing transcripts are walls of text with no structure.",
-    architectureNotes:
-      "An async job queue transcribes audio with Whisper, then a topic-segmentation pass embeds sentence windows and splits on semantic shifts. Notes and embeddings live in Postgres with pgvector for search.",
-    highlights: [
-      "Semantic search across a full semester of lectures",
-      "Topic segmentation with timestamp deep-links",
-      "Used by 300+ students in its first term",
-    ],
-    metrics: "300+ active students",
-    githubUrl: "https://github.com/your-username/lecture-lens",
-    liveUrl: "https://lecture-lens.example.com",
+    "name": "C",
+    "icon": "c"
   },
   {
-    id: "termtype",
-    title: "termtype",
-    summary: "A keyboard-first typing trainer that lives entirely in your terminal.",
-    date: "2025",
-    tags: ["Rust", "Ratatui", "CLI"],
-    role: "Solo project",
-    description:
-      "termtype is a minimal typing trainer built for developers, with code-snippet drills and per-key latency heatmaps.",
-    architectureNotes:
-      "Built on an immediate-mode TUI loop with a fixed 60fps tick. Keystroke timings are stored in a compact ring buffer to render heatmaps without allocations.",
-    highlights: [
-      "Code-snippet drills in 12 languages",
-      "Per-key latency heatmap",
-      "Published to crates.io",
-    ],
-    githubUrl: "https://github.com/your-username/termtype",
+    "name": "C++",
+    "icon": "cplusplus"
   },
   {
-    id: "campus-transit",
-    title: "Campus Transit",
-    summary: "Real-time shuttle tracking with arrival predictions for a university network.",
-    date: "2024",
-    tags: ["TypeScript", "React Native", "Mapbox", "Redis"],
-    role: "Frontend lead",
-    description:
-      "A mobile app that shows live shuttle positions and predicts arrival times using historical route data.",
-    highlights: [
-      "Live GPS updates over WebSockets",
-      "Arrival predictions within ±45s on average",
-    ],
-    metrics: "2k weekly riders",
-    liveUrl: "https://transit.example.com",
+    "name": "Go",
+    "icon": "go"
+  },
+  {
+    "name": "Dart",
+    "icon": "dart"
+  },
+  {
+    "name": "Flutter",
+    "icon": "flutter"
+  },
+  {
+    "name": "Java",
+    "icon": "openjdk"
+  },
+  {
+    "name": "JavaScript",
+    "icon": "javascript"
+  },
+  {
+    "name": "TypeScript",
+    "icon": "typescript"
+  },
+  {
+    "name": "PHP",
+    "icon": "php"
+  },
+  {
+    "name": "Django",
+    "icon": "django"
+  },
+  {
+    "name": "Flask",
+    "icon": "flask"
+  },
+  {
+    "name": "MySQL",
+    "icon": "mysql"
+  },
+  {
+    "name": "PostgreSQL",
+    "icon": "postgresql"
+  },
+  {
+    "name": "Firebase",
+    "icon": "firebase"
+  },
+  {
+    "name": "React.js",
+    "icon": "react"
+  },
+  {
+    "name": "Node.js",
+    "icon": "node.js"
+  },
+  {
+    "name": "PyTorch",
+    "icon": "pytorch"
+  },
+  {
+    "name": "Laravel",
+    "icon": "laravel"
   },
 ]
-
-// ─── Organizations ───────────────────────────────────────────────────────────
-// To add an organization: copy an object below and edit it. Newest first.
 
 export const organizations: Organization[] = [
   {
-    id: "acm",
-    name: "ACM Student Chapter",
-    role: "Technical Lead",
-    date: "2025 — Present",
-    type: "Student Org",
-    highlights: [
-      "Lead a 12-person team building internal tools for 400+ members",
-      "Run a weekly systems-design workshop series",
-    ],
+    "id": "ca341",
+    "name": "University of Illinois Urbana-Champaign",
+    "role": "Infrastructure Course Assistant, CS 341",
+    "date": "Aug 2026 - Present",
+    "type": "Teaching",
+    "highlights": [
+      "Held office hours for 300+ students, helping them debug C programs and master systems programming concepts",
+      "Built and maintain course infrastructure, including an interview scheduling platform (React, Fastify, Postgres) for interview clinics, with Jenkins CI/CD",
+      "Working under Prof. Lawrence Angrave"
+    ]
   },
   {
-    id: "systems-lab",
-    name: "Distributed Systems Lab",
-    role: "Undergraduate Researcher",
-    date: "2024 — Present",
-    type: "Research",
-    highlights: [
-      "Researching tail-latency reduction in replicated storage",
-      "Co-authoring a workshop paper on adaptive request hedging",
-    ],
+    "id": "xlab",
+    "name": "UIUC xLab",
+    "role": "Research Assistant",
+    "date": "May 2026 - Present",
+    "type": "Research",
+    "highlights": [
+      "Contributing to SREGym, an open-source benchmark evaluating AI agents on production failures in distributed systems",
+      "Designed an RFC-approved Kafka producer-leak fault, implementing its sidecar audit-logger injection and detection oracle",
+      "Working under Prof. Tianyin Xu"
+    ]
   },
   {
-    id: "hack-club",
-    name: "University Hack Club",
-    role: "Co-organizer",
-    date: "2023 — 2025",
-    type: "Leadership",
-    highlights: [
-      "Organized a 300-person annual hackathon",
-      "Secured sponsorships from 8 companies",
-    ],
+    "id": "ca233",
+    "name": "University of Illinois Urbana-Champaign",
+    "role": "Course Assistant, CS 233",
+    "date": "Aug 2025 - Present",
+    "type": "Teaching",
+    "highlights": [
+      "Led discussion sections guiding students through computer architecture concepts and assessments",
+      "Held weekly office hours to provide individualized support",
+      "Working under Prof. Geoffrey Herman"
+    ]
   },
+  {
+    "id": "illini-dads",
+    "name": "Illini Dads Association",
+    "role": "Mobile Application Developer",
+    "date": "Jan 2025 - Present",
+    "type": "Engineering",
+    "highlights": [
+      "Built a Flutter app that helps 40,000+ parents navigate campus during Dads Weekend",
+      "Integrated Google Maps and FEVO for navigation and ticket purchasing",
+      "Added event scheduling, merchandise features and time-sensitive Firebase push notifications"
+    ]
+  },
+  {
+    "id": "cisco",
+    "name": "Cisco",
+    "role": "Software Engineer Intern",
+    "date": "May 2026 - Aug 2026",
+    "type": "Internship",
+    "highlights": [
+      "Built an AI-driven network diagnostics tool that root-causes faults on 100+ device topologies via natural language queries",
+      "Created the on-prem stage that gathers CLI-based network state and obfuscated topology data, and generates fault hypotheses",
+      "Designed the cloud LLM stage that assembles hypotheses into a runbook, validated across 33+ faults via a digital twin"
+    ]
+  },
+  {
+    "id": "acm",
+    "name": "ACM @ UIUC",
+    "role": "Infrastructure Team Member",
+    "date": "Aug 2025 - Aug 2026",
+    "type": "Engineering",
+    "highlights": [
+      "Developed open-source production backend infrastructure with Node.js, Fastify, DynamoDB and AWS",
+      "Integrated Stripe ACH Push payments and built secure REST APIs to automate sponsorship workflows"
+    ]
+  },
+  {
+    "id": "parasol",
+    "name": "Parasol Lab",
+    "role": "Research Assistant",
+    "date": "Jan 2026 - May 2026",
+    "type": "Research",
+    "highlights": [
+      "Researched motion planning and multi-robot coordination under combinatorial and geometric constraints",
+      "Studied motion planning algorithms including PRMs and RRTs",
+      "Worked under Prof. Nancy Amato"
+    ]
+  },
+  {
+    "id": "ca411",
+    "name": "University of Illinois Urbana-Champaign",
+    "role": "Course Assistant, CS 411",
+    "date": "Jan 2026 - May 2026",
+    "type": "Teaching",
+    "highlights": [
+      "Facilitated weekly discussion sections for 300+ students on SQL, query optimization and data modeling",
+      "Evaluated assignments and gave feedback, keeping grading consistent across a large course",
+      "Worked under Prof. Abdu Alawini"
+    ]
+  },
+  {
+    "id": "ca128",
+    "name": "University of Illinois Urbana-Champaign",
+    "role": "Course Assistant, CS 128",
+    "date": "Dec 2024 - May 2026",
+    "type": "Teaching",
+    "highlights": [
+      "Ran office hours and discussion sessions for 1,000+ students",
+      "Validated and stress-tested the machine problems used throughout the semester",
+      "Worked under Prof. Michael Nowak"
+    ]
+  },
+  {
+    "id": "life-home",
+    "name": "McKechnie Family LIFE Home",
+    "role": "Research Intern",
+    "date": "Jan 2025 - Dec 2025",
+    "type": "Research",
+    "highlights": [
+      "Integrated GPT-3.5 into the Misty robot, enabling it to communicate with other robots in the lab",
+      "Implemented voice-controlled navigation within the Misty robot",
+      "Programmed the Stretch robot with Stretch AI to follow voice commands for object manipulation and navigation",
+      "Worked under Prof. Harshal Mahajan"
+    ]
+  },
+  {
+    "id": "bricks",
+    "name": "Bricks 4 Kidz",
+    "role": "Software Intern",
+    "date": "Jun 2025 - Aug 2025",
+    "type": "Internship",
+    "highlights": [
+      "Built a Python reporting suite that automated analysis, reducing manual effort and making insights more accessible",
+      "Migrated the backend to Laravel, improving performance and scalability, and added features for franchise operations"
+    ]
+  },
+  {
+    "id": "robotouch",
+    "name": "RoboTouch Lab",
+    "role": "Research Assistant",
+    "date": "Jan 2025 - Apr 2025",
+    "type": "Research",
+    "highlights": [
+      "Developed the simulation toolbox for GelSight tactile sensors",
+      "Wrote a Python plugin for a custom Blender rendering environment to simulate the sensors",
+      "Worked under Prof. Wenzhen Yuan"
+    ]
+  },
+  {
+    "id": "ehr",
+    "name": "University of Illinois Urbana-Champaign",
+    "role": "Head of Technology for EHR",
+    "date": "Sep 2024 - Apr 2025",
+    "type": "Engineering",
+    "highlights": [
+      "Created a cross-platform all-in-one health data app (Flutter, Django, PostgreSQL)",
+      "Connected to national healthcare providers through India's Unified Health Interface",
+      "Enabled storage of radiology reports and blood tests for doctors to access"
+    ]
+  },
+  {
+    "id": "stemist",
+    "name": "STEMist Education",
+    "role": "Senior Bot Developer",
+    "date": "Jul 2023 - Aug 2024",
+    "type": "Engineering",
+    "highlights": [
+      "Built out the STEMMie Discord bot in Python, hosted on Heroku",
+      "Added member onboarding and offboarding, task management and workflow automation"
+    ]
+  },
+  {
+    "id": "math-club",
+    "name": "Greenwood High International School",
+    "role": "President, Math Club",
+    "date": "Aug 2023 - Apr 2024",
+    "type": "High school",
+    "highlights": [
+      "Held weekly problem-solving sessions on advanced math",
+      "Hosted quiz sessions and organized Pi Day"
+    ]
+  },
+  {
+    "id": "ignite",
+    "name": "Greenwood High International School",
+    "role": "Head of Technology, IGNITE 2023",
+    "date": "Aug 2023 - Nov 2023",
+    "type": "High school",
+    "highlights": [
+      "Led a team of 4 to build the Flutter website for the annual inter-school cultural fest (1,300+ participants)",
+      "Coordinated with departments on requirements"
+    ]
+  },
+  {
+    "id": "labra",
+    "name": "Labra.io",
+    "role": "Software Intern",
+    "date": "Jun 2023 - Aug 2023",
+    "type": "Internship",
+    "highlights": [
+      "Built Flask REST APIs collecting data from sources such as Jira to simplify management workflows",
+      "Developed a dashboard showing the collected data to managers"
+    ]
+  },
+  {
+    "id": "gwhmun",
+    "name": "Greenwood High International School",
+    "role": "Undersecretary General of Technology, GWHMUN 2023",
+    "date": "May 2023 - Aug 2023",
+    "type": "High school",
+    "highlights": [
+      "Led a team of 4 to build the Flutter website for Bangalore's largest school-run MUN conference",
+      "Coordinated with school departments and the organizing committee"
+    ]
+  },
+    {
+    "id": "awesomemath",
+    "name": "AwesomeMath",
+    "role": "Summer Program Participant",
+    "date": "Jun 2022 - July 2022",
+    "type": "High school",
+    "highlights": [
+      "Studied advanced mathematics in a program for gifted students",
+      "Explored the Cauchy-Schwarz inequality, Newton sums and Newton's theorem, analytical trigonometry, roots of unity and more"
+    ]
+  },
+  {
+    "id": "excel-core",
+    "name": "Excel Core Robotics",
+    "role": "Co-Founder",
+    "date": "May 2020 - Aug 2020",
+    "type": "High school",
+    "highlights": [
+      "Created lessons teaching movement, sensing and other robotics basics with real-world examples",
+      "Organized team-building activities; capstone was a floor-cleaning robot"
+    ]
+  }
 ]
 
-// ─── Achievements ────────────────────────────────────────────────────────────
-// To add an achievement: copy an object below and edit it. Newest first.
+export const projects: Project[] = [
+  {
+    "id": "distributed-systems",
+    "title": "Distributed systems projects",
+    "date": "Aug 2026 - Dec 2026",
+    "summary": "A heartbeat-style failure detector, a distributed key-value store and an exactly-once and autoscaling stream processor.",
+    "tags": [
+      "Go",
+      "Replication",
+      "Fault tolerance"
+    ],
+    "featured": true,
+    "problem": "Machines fail and messages get repeated, yet data has to stay available and results correct.",
+    "architectureNotes": "A Cassandra-style key-value store and heartbeat failure detector, plus a stream processor in Go that uses idempotent tasks and checkpointing.",
+    "highlights": [
+      "Failure detection with and without suspicion",
+      "Replication with strong and eventual consistency",
+      "Autoscaling of stream processing stages"
+    ],
+    "githubUrl": "https://github.com/vsmart-06/distributed-systems-projects"
+  },
+  {
+    "id": "melanoma",
+    "title": "Self-supervised melanoma diagnosis",
+    "date": "Mar 2023 - Aug 2023",
+    "summary": "Research on whether self-supervised pre-training improves melanoma patch classification.",
+    "metrics": "Increase in accuracy by ~10%",
+    "tags": [
+      "Machine learning",
+      "Healthcare"
+    ],
+    "featured": true,
+    "problem": "Melanoma diagnosis demands high accuracy, so even small model improvements matter.",
+    "architectureNotes": "Studied self-supervision as a pre-training step for neural networks that classify melanoma patches, working with a PhD candidate from Cornell.",
+    "highlights": [
+      "Published in the International Journal of Science and Innovative Engineering and Technology",
+      "Presented at the International Conference on Engineering and Advancements in Technology"
+    ],
+    "paperUrl": "https://arxiv.org/abs/2407.14628"
+  },
+  {
+    "id": "relayroute",
+    "title": "RelayRoute",
+    "date": "Mar 2026",
+    "summary": "A relay-delivery backend that hands orders between partners across city zones.",
+    "metrics": "HackIllinois 2026",
+    "tags": ["Python", "PostgreSQL", "Google Maps", "DBSCAN", "Dijkstra"],
+    "role": "Team of 3",
+    "featured": false,
+    "problem": "In quick commerce, one rider usually carries an order the whole way. Splitting the trip into short, zone-based legs lets each partner stay local.",
+    "architectureNotes": "Clusters restaurants into zones with DBSCAN, places drop-off points, and uses Dijkstra over neighboring zones to build each order's relay chain. Separate app and partner APIs coordinate the handoffs.",
+    "highlights": [
+      "Same-zone orders skip the relay and go directly",
+      "Live zone load and drop-off capacity status",
+      "Map demo showing zones and relay paths"
+    ],
+    "githubUrl": "https://github.com/vsmart-06/hackillinois-2026"
+  },
+  {
+    "id": "polynomials",
+    "title": "Solving depressed polynomials",
+    "date": "Feb 2023 - Jan 2024",
+    "summary": "Closed-form solutions for special families of higher-degree polynomials.",
+    "metrics": "Generalized to degree n",
+    "tags": [
+      "Math research",
+      "Algebra"
+    ],
+    "featured": false,
+    "problem": "Polynomials of degree 5 and higher have no general solution in radicals, but restricted families can still be solved.",
+    "architectureNotes": "Extended the ideas in Cardano's method for cubics to restricted depressed polynomials of degrees 5 to 8, then generalized the pattern to any degree.",
+    "highlights": [
+      "Derived the coefficient restrictions for each family",
+      "Solutions give all the roots"
+    ],
+    "paperUrl": "https://tinyurl.com/solving-depressed-polynomials"
+  },
+  {
+    "id": "oral-cancer",
+    "title": "Oral cancer detection",
+    "date": "Oct 2022 - Jul 2023",
+    "summary": "An app that screens images for oral cancer.",
+    "metrics": "~80% accuracy on unseen images",
+    "tags": [
+      "Machine learning",
+      "App"
+    ],
+    "featured": false,
+    "problem": "Oral cancer is very common in India, and catching it from an image could help.",
+    "architectureNotes": "Built an application around a trained image model, guided by Prof. Prasad Sudhakar of IISc Bangalore.",
+    "highlights": [
+      "A research prototype, not accurate enough for clinical use"
+    ],
+    "paperUrl": "https://tinyurl.com/oral-cancer-app-presentation"
+  },
+  {
+    "id": "board-bot",
+    "title": "Minesweeper Bot",
+    "date": "Oct 2021 - Dec 2022",
+    "summary": "A Discord bot that brings classic games to the platform.",
+    "metrics": "4,000+ servers",
+    "tags": [
+      "Discord",
+      "Games"
+    ],
+    "featured": false,
+    "problem": "Friends on Discord had no easy way to play classic games together in chat.",
+    "architectureNotes": "One bot covering Minesweeper, Connect 4, Othello, Mastermind, Battleship, Yahtzee, Hangman, Uno and more.",
+    "highlights": [
+      "Adopted in 4,000+ servers"
+    ],
+    "liveUrl": "https://minesweeper-bot.carrd.co"
+  }
+]
 
 export const achievements: Achievement[] = [
   {
-    id: "hackathon-2026",
-    title: "Grand Prize",
-    issuer: "Regional Hackathon",
-    year: "2026",
-    category: "Hackathon",
-    placement: "1st of 140 teams",
-    description: "Built a real-time accessibility captioning tool in 36 hours.",
+    "id": "college-honors",
+    "title": "College Honors",
+    "issuer": "University of Illinois Urbana-Champaign",
+    "year": "2024-Present",
+    "category": "Honors",
+    "description": "Recognized for academic performance through the James Scholar honors program, the Dean's List and Tau Beta Pi, the national engineering honor society."
   },
   {
-    id: "icpc-2025",
-    title: "Regional Finalist",
-    issuer: "ICPC",
-    year: "2025",
-    category: "Competition",
-    placement: "Top 10%",
-    description: "Competitive programming regional contest.",
+    "id": "illinois-scl",
+    "title": "Illinois Engineering Achievement Scholarship",
+    "issuer": "University of Illinois Urbana-Champaign",
+    "year": "2025-27",
+    "category": "Scholarship",
+    "description": "Merit-based scholarship recognizing outstanding academic performance and success in engineering. Awarded $6,000 for the 2025-26 academic year, and $2,500 for the 2026-27 academic year."
   },
   {
-    id: "deans-list",
-    title: "Dean’s List",
-    issuer: "University",
-    year: "2024",
-    category: "Academic",
-    description: "Recognized for academic excellence across consecutive semesters.",
+    "id": "intuit",
+    "title": "Intuit Scholarship Program Winner",
+    "issuer": "Intuit",
+    "year": "2020-24",
+    "category": "Scholarship",
+    "description": "Academic scholarship awarded to the top 10% of applicants globally. Received $10,000 a year for 4 years."
   },
   {
-    id: "best-infra",
-    title: "Best Infrastructure Hack",
-    issuer: "Campus Hackathon",
-    year: "2024",
-    category: "Award",
-    description: "Self-healing deployment pipeline for student projects.",
+    "id": "nmsf",
+    "title": "National Merit Scholarship Finalist",
+    "issuer": "National Merit Scholarship Corporation",
+    "year": "2024",
+    "category": "Scholarship",
+    "description": "Top 15,000 out of 1.5M PSAT/NMSQT candidates globally."
   },
+  {
+    "id": "aime",
+    "title": "American Invitational Mathematics Examination (AIME) Qualifier",
+    "issuer": "Mathematical Association of America",
+    "year": "2023",
+    "category": "Olympiad",
+    "description": "Qualified for the AIME due to superior performance in the American Mathematics Competition (AMC), top 5% globally."
+  },
+  {
+    "id": "chess",
+    "title": "7th Karnataka State School Chess Team Championship",
+    "issuer": "Karnataka State",
+    "year": "2023",
+    "category": "Chess",
+    "description": "Captained the school team to 3rd place in the U-18 category."
+  },
+  {
+    "id": "wissen",
+    "title": "Wissen School Quiz Competition 2023",
+    "issuer": "Wissen",
+    "year": "2023",
+    "category": "Quiz",
+    "description": "Placed in the top 5 out of 350+ school teams from across India."
+  },
+  {
+    "id": "greenwood",
+    "title": "Greenwood High Merit Scholarship",
+    "issuer": "Greenwood High International School",
+    "year": "2022",
+    "category": "Scholarship",
+    "description": "Awarded $5,000 for achieving 9/9 A*s in the 10th grade IGCSE board exams."
+  },
+  {
+    "id": "inoi",
+    "title": "Indian National Olympiad in Informatics (INOI) Qualifier",
+    "issuer": "Indian Computing Olympiad",
+    "year": "2022",
+    "category": "Olympiad",
+    "description": "Qualified by achieving the required cutoff in the Zonal Computing Olympiad (ZCO), top 25%."
+  },
+  {
+    "id": "ioqm",
+    "title": "Indian Olympiad Qualifier in Mathematics (IOQM)",
+    "issuer": "Indian Mathematical Olympiad",
+    "year": "2022",
+    "category": "Olympiad",
+    "description": "Awarded a merit certificate for achieving the required cutoff score."
+  }
 ]
 
 // ─── Section metadata (used for navigation & counters) ───────────────────────
 
 export const sections = [
   { id: "home", label: "Home" },
-  { id: "projects", label: "Projects" },
   { id: "organizations", label: "Organizations" },
+  { id: "projects", label: "Projects" },
   { id: "achievements", label: "Achievements" },
 ] as const
 
