@@ -70,7 +70,7 @@ function Hero() {
           <SectionCounter id="home" />
         </motion.div>
 
-        <div className="flex items-end justify-between gap-8">
+        <div className="flex flex-col items-start gap-8 md:flex-row md:items-end md:justify-between">
         <h1 id="hero-title" className="flex flex-col text-[clamp(3.25rem,11vw,10.5rem)] font-semibold leading-[0.85] tracking-tighter">
           {words.map((word, i) => (
             <span key={word} className="block overflow-hidden pb-[0.06em]">
