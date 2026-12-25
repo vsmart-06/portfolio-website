@@ -267,7 +267,7 @@ export function MotionPortfolio({
           <div className="mx-auto max-w-7xl border-x border-border px-4 md:px-8">
             <SectionIntro
               id="organizations"
-              title="Teams & organizations"
+              title="Teams & Organizations"
               kicker="Where I've led, researched, and built alongside other people."
             />
             <OrganizationTabs />
