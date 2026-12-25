@@ -536,7 +536,6 @@ export const projects: Project[] = [
     "title": "RelayRoute",
     "date": "Mar 2026",
     "summary": "A relay-delivery backend that hands orders between partners across city zones.",
-    "metrics": "HackIllinois 2026",
     "tags": ["Python", "PostgreSQL", "Google Maps", "DBSCAN", "Dijkstra"],
     "role": "Team of 3",
     "featured": false,
@@ -554,7 +553,6 @@ export const projects: Project[] = [
     "title": "Solving depressed polynomials",
     "date": "Feb 2023 - Jan 2024",
     "summary": "Closed-form solutions for special families of higher-degree polynomials.",
-    "metrics": "Generalized to degree n",
     "tags": [
       "Math research",
       "Algebra"
@@ -624,20 +622,20 @@ export const achievements: Achievement[] = [
     "description": "Merit-based scholarship recognizing outstanding academic performance and success in engineering. Awarded $6,000 for the 2025-26 academic year, and $2,500 for the 2026-27 academic year."
   },
   {
+    "id": "nmsqt",
+    "title": "National Merit Scholarship Finalist",
+    "issuer": "National Merit Scholarship Corporation",
+    "year": "2024",
+    "category": "Scholarship",
+    "description": "Top 15,000 out of 1.5M PSAT/NMSQT candidates globally."
+  },
+  {
     "id": "intuit",
     "title": "Intuit Scholarship Program Winner",
     "issuer": "Intuit",
     "year": "2020-24",
     "category": "Scholarship",
     "description": "Academic scholarship awarded to the top 10% of applicants globally. Received $10,000 a year for 4 years."
-  },
-  {
-    "id": "nmsf",
-    "title": "National Merit Scholarship Finalist",
-    "issuer": "National Merit Scholarship Corporation",
-    "year": "2024",
-    "category": "Scholarship",
-    "description": "Top 15,000 out of 1.5M PSAT/NMSQT candidates globally."
   },
   {
     "id": "aime",

@@ -25,7 +25,7 @@ export function ProjectDialog({
 }) {
   const links = project
     ? [
-        project.paperUrl && { label: "Paper / write-up", url: project.paperUrl },
+        project.paperUrl && { label: "Paper/write-up", url: project.paperUrl },
         project.githubUrl && { label: "GitHub repo", url: project.githubUrl },
         project.liveUrl && { label: "Live demo", url: project.liveUrl },
         project.mediumUrl && { label: "Medium write-up", url: project.mediumUrl },
@@ -98,7 +98,7 @@ export function ProjectDialog({
                     href={link.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 border border-border px-3 py-2 font-mono text-xs text-foreground transition-colors hover:border-primary hover:text-primary"
+                    className="inline-flex items-center gap-1.5 border border-foreground px-3 py-2 font-mono text-xs text-foreground transition-colors hover:border-primary hover:text-primary"
                   >
                     {link.label}
                     <ArrowUpRight aria-hidden="true" className="size-3.5" />
