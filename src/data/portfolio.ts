@@ -124,7 +124,7 @@ export const profile: Profile = {
   "role": "Software Engineer",
   "masthead": "Computer Science · University of Illinois Urbana-Champaign",
   "summary": "I like hard problems in computer science and mathematics, from distributed systems to apps that thousands of people use.",
-  "bio": "I'm an undergraduate studying computer science, with a dual degree in mathematics, at the University of Illinois Urbana-Champaign. Outside of code I love playing sports like chess, cricket, basketball, volleyball, squash, and table tennis! I also enjoy going on hikes and reading fantasy books! Welcome to my corner of the internet!",
+  "bio": "I'm an undergraduate studying computer science, with a dual degree in mathematics, at the University of Illinois Urbana-Champaign. Outside of code I love playing sports like chess, cricket, basketball, volleyball, squash, and table tennis. I also enjoy going on hikes and reading fantasy books. Welcome to my corner of the internet!",
   "location": "Champaign, Illinois",
   "email": "srivishnuvusirikala@gmail.com",
   "photo": "/profile.jpg",
