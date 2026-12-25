@@ -87,7 +87,7 @@ function Hero() {
           ))}
         </h1>
           <motion.div
-            className="hidden w-40 shrink-0 md:block lg:w-56 xl:w-64"
+            className="w-40 shrink-0 lg:w-56 xl:w-64"
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 0.4, ease }}

@@ -124,7 +124,7 @@ export const profile: Profile = {
   "role": "Software Engineer",
   "masthead": "Computer Science · University of Illinois Urbana-Champaign",
   "summary": "I like hard problems in systems, mathematics, and computer science, from distributed systems to apps that thousands of people use.",
-  "bio": "I'm an undergraduate studying computer science, with a dual degree in mathematics, at the University of Illinois Urbana-Champaign. Outside of code I love playing chess, cricket, basketball and volleyball.",
+  "bio": "I'm an undergraduate studying computer science, with a dual degree in mathematics, at the University of Illinois Urbana-Champaign. Outside of code I love playing chess, cricket, basketball, volleyball, squash, and table tennis.",
   "location": "Champaign, Illinois",
   "email": "srivishnuvusirikala@gmail.com",
   "photo": "/profile.jpg",
@@ -227,6 +227,14 @@ export const techStack: TechItem[] = [
     "icon": "flask"
   },
   {
+    "name": "Docker",
+    "icon": "docker"
+  },
+  {
+    "name": "Kubernetes",
+    "icon": "kubernetes"
+  },
+  {
     "name": "MySQL",
     "icon": "mysql"
   },
@@ -260,7 +268,7 @@ export const organizations: Organization[] = [
   {
     "id": "ca341",
     "name": "University of Illinois Urbana-Champaign",
-    "role": "Infrastructure Course Assistant, CS 341",
+    "role": "Infrastructure Course Assistant, CS 341: Systems Programming",
     "date": "Aug 2026 - Present",
     "type": "Teaching",
     "highlights": [
@@ -284,7 +292,7 @@ export const organizations: Organization[] = [
   {
     "id": "ca233",
     "name": "University of Illinois Urbana-Champaign",
-    "role": "Course Assistant, CS 233",
+    "role": "Course Assistant, CS 233: Computer Architecture",
     "date": "Aug 2025 - Present",
     "type": "Teaching",
     "highlights": [
@@ -343,7 +351,7 @@ export const organizations: Organization[] = [
   {
     "id": "ca411",
     "name": "University of Illinois Urbana-Champaign",
-    "role": "Course Assistant, CS 411",
+    "role": "Course Assistant, CS 411: Database Systems",
     "date": "Jan 2026 - May 2026",
     "type": "Teaching",
     "highlights": [
@@ -355,7 +363,7 @@ export const organizations: Organization[] = [
   {
     "id": "ca128",
     "name": "University of Illinois Urbana-Champaign",
-    "role": "Course Assistant, CS 128",
+    "role": "Course Assistant, CS 128: Introduction to Computer Science 2 (C++)",
     "date": "Dec 2024 - May 2026",
     "type": "Teaching",
     "highlights": [
